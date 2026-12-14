@@ -1,0 +1,56 @@
+## Stack Swarm do upload_meta (/criativos -> biblioteca de mídia da Meta).
+## Mesma VPS do clickup, stack separada: deploy e rollback sem mexer no MCP.
+##
+## Deploy (na VPS, a partir de /opt/upload-meta, com o código deste repositório):
+##   docker build -t upload-meta:<commit> .
+##   TAG=<commit> docker stack deploy -c deploy/upload-meta.yaml upload
+## Variáveis: /opt/upload-meta/upload.env (FORA do git: tem a service role, o token da Meta
+## e o refresh token do Google). Modelo em .env.example.
+##
+## Sai para Supabase, Google e Meta. Entra só a API do PC (UPLOAD_API_TOKEN), na porta 8097 do
+## localhost, publicada pelo Caddy do host em HTTPS (/etc/caddy/sites/upload-meta.caddy).
+
+version: "3.8"
+
+services:
+  servico:
+    image: upload-meta:${TAG:-latest}
+    env_file:
+      - /opt/upload-meta/upload.env
+    environment:
+      - UPLOAD_DB=/dados/upload_meta.sqlite
+    ports:
+      # só o Caddy do host chega aqui; de fora, só HTTPS
+      - "127.0.0.1:8097:8097"
+    volumes:
+      # o SQLite de erros e de enviados; sem o volume, some a cada deploy
+      - upload_dados:/dados
+    healthcheck:
+      # batimento numa thread própria (servico.py): um pedido grande leva horas e não pode
+      # derrubar o container por "travado".
+      test: ["CMD", "python", "-c", "import os,sys,time; sys.exit(0 if time.time() - os.path.getmtime('/tmp/upload-meta-vivo') < 120 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 30s
+    deploy:
+      mode: replicated
+      # UMA réplica, sempre: o SQLite tem um escritor só, e o serviço retoma ao subir o pedido
+      # que ficou 'processando' (só é seguro porque não existe outro rodando).
+      replicas: 1
+      update_config:
+        order: stop-first
+        failure_action: rollback
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          cpus: "0.5"
+          # vídeo nunca inteiro na memória: um trecho por vez (o tamanho é a Meta que pede).
+          # Imagem vai inteira, até 30 MB.
+          memory: 512M
+
+volumes:
+  upload_dados:

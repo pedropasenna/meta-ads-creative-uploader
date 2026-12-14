@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload Meta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <div class="marca">
+        <span id="ponto" class="ponto"></span>
+        <div>
+          <h1>Upload Meta</h1>
+          <p id="situacao" class="mudo">Conectando ao serviço…</p>
+        </div>
+      </div>
+      <div id="disco" class="disco mudo"></div>
+    </div>
+    <div class="numeros">
+      <div><strong id="n-subiram">0</strong><span>subiram</span></div>
+      <div><strong id="n-ja">0</strong><span>já estavam</span></div>
+      <div><strong id="n-falharam">0</strong><span>falharam</span></div>
+      <div><strong id="n-dados">0 MB</strong><span>baixados</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="atualizando" class="aviso topo-aviso" hidden></div>
+
+    <section>
+      <h2>Ritmo</h2>
+      <div class="cartao">
+        <div class="ritmo">
+          <div class="segmentos" role="group" aria-label="Quantos arquivos ao mesmo tempo">
+            <button type="button" id="modo-todos" data-modo="todos" aria-pressed="false">Todos de uma vez</button>
+            <button type="button" id="modo-fila" data-modo="fila" aria-pressed="false">Em fila</button>
+          </div>
+          <div id="passo" class="passo" hidden>
+            <button type="button" id="menos" aria-label="Um a menos por vez">−</button>
+            <output id="por-vez" aria-live="polite">3</output>
+            <button type="button" id="mais" aria-label="Um a mais por vez">+</button>
+            <span class="mudo">por vez</span>
+          </div>
+        </div>
+        <p id="ritmo-texto" class="explica mudo"></p>
+        <p id="ritmo-erro" class="erro-txt" hidden></p>
+        <div class="fatos velocidades">
+          <div><span>Baixando do Drive agora</span><strong id="v-baixando">—</strong></div>
+          <div><span>Enviando para a Meta agora</span><strong id="v-enviando">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Agora <span id="cont-agora" class="contador"></span></h2>
+      <div id="agora" class="lista"></div>
+      <div id="vazio" class="vazio" hidden>Nada em andamento. Esperando o próximo /criativos…</div>
+    </section>
+
+    <section>
+      <h2>Disco</h2>
+      <div class="cartao">
+        <div id="disco-travado" class="aviso" hidden>Disco no limite: não pega arquivo novo até liberar espaço.</div>
+        <div class="medida">
+          <div class="linha"><span>Disco do PC</span><span id="d-disco" class="direita"></span></div>
+          <div class="barra fina"><i id="b-disco"></i><b id="m-disco" class="marca-min" title="mínimo livre"></b></div>
+        </div>
+        <div class="medida">
+          <div class="linha"><span>Pasta de trabalho</span><span id="d-pasta" class="direita"></span></div>
+          <div class="barra fina"><i id="b-pasta"></i></div>
+        </div>
+        <div class="fatos">
+          <div><span>Logs</span><strong id="d-logs">—</strong></div>
+          <div><span>Última limpeza</span><strong id="d-ultima">—</strong></div>
+          <div><span>Próxima limpeza</span><strong id="d-proxima">—</strong></div>
+          <div><span>Apagado ao terminar</span><strong id="d-apagados">—</strong></div>
+        </div>
+        <div id="d-historico" class="historico"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Concluídos</h2>
+      <div id="recentes" class="lista"></div>
+      <div id="sem-recentes" class="vazio pequeno" hidden>Nenhum arquivo desde que o serviço iniciou.</div>
+    </section>
+
+    <section>
+      <h2>Sistema</h2>
+      <div class="cartao">
+        <div class="fatos sem-borda">
+          <div><span>Versão</span><strong id="s-versao">—</strong></div>
+          <div><span>Atualização automática</span><strong id="s-atualizacao">—</strong></div>
+          <div><span>Download do Drive</span><strong id="s-download">—</strong></div>
+          <div><span>Envio de vídeo</span><strong id="s-envio">—</strong></div>
+        </div>
+        <p id="s-detalhe" class="explica mudo" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="fora" class="fora" hidden>
+    <div>
+      <strong>O serviço UploadMeta não está respondendo</strong>
+      <p>Nada está subindo agora. Se ele acabou de se atualizar, volta sozinho em instantes. Senão, veja se
+        o serviço está rodando em <em>services.msc</em> ou o log em C:\upload-meta\logs\upload-meta.log.</p>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

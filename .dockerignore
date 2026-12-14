@@ -1,0 +1,7 @@
+.venv
+.pytest_cache
+.orin
+**/__pycache__
+*.sqlite*
+.env
+tests

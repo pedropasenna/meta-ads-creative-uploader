@@ -1,0 +1,23 @@
+[project]
+name = "upload-meta"
+version = "0.1.0"
+description = "Sobe para a biblioteca de mídia da Meta os criativos entregues no grupo com /criativos"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28",
+  "tzdata>=2024.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/upload_meta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
